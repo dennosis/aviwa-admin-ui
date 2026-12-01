@@ -37,7 +37,7 @@
       "@/infra/*": ["./src/infra/*"]
     },
 
-    "types": ["vite/client", "jest", "@testing-library/jest-dom"]
+    "types": ["vite/client"]
   },
 
   "include": ["src", "jest-setup.ts"],

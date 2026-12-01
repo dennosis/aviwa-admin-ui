@@ -1,0 +1,61 @@
+.imageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-items: center;
+  .name {
+    font-size: 0.75rem;
+    color: #7a7a7a;
+  }
+  .image {
+    display: flex;
+    position: relative;
+    max-width: 200px;
+    max-height: 200px;
+    width: 200px;
+    .delete {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      right: 5px;
+      top: 5px;
+      height: 24px;
+      width: 24px;
+      padding: 0px;
+      background: none;
+      border: none;
+      color: #7a7a7a;
+      background-color: white;
+      border-radius: 12px;
+      border: 1px #f1f1f1 solid;
+      &:hover {
+        color: #f18a25;
+        border-color: #f18a25;
+      }
+    }
+  }
+}
+
+.slider {
+  margin-top: 16px;
+  padding: 0.5rem;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  min-width: 100%;
+  background: #fbfbfb;
+  border: 1px solid #e4e4e4;
+  border-radius: 4px;
+  .imageContainer {
+    margin: 0.5rem;
+  }
+}
+
+.imageListItems {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}

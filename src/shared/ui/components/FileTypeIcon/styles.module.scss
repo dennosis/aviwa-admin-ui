@@ -1,0 +1,8 @@
+.icon {
+  display: flex;
+  > svg {
+    object-fit: scale-down;
+    width: min-content;
+    height: 100%;
+  }
+}

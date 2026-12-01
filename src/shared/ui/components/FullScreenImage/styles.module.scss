@@ -1,0 +1,51 @@
+.background {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 100%;
+  max-width: 100%;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(33, 37, 37, 0.5);
+  position: fixed;
+  z-index: 1000;
+  padding: 30px;
+  img {
+    object-fit: scale-down;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .close {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0;
+    top: 0;
+    padding: 0px;
+    background: none;
+    border: none;
+    &:hover {
+      color: #f18a25;
+      border-color: #f18a25;
+    }
+  }
+}
+
+.image-thumbnail {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  &:hover {
+    box-shadow: 0px 0px 10px rgba(33, 37, 37, 0.5);
+  }
+  img {
+    object-fit: scale-down;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}

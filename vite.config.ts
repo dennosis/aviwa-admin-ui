@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react"; // Se usar SWC, instale '@vitejs/plugin-react-swc'
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   server: {
@@ -11,7 +12,7 @@ export default defineConfig({
     },
   },
 
-  plugins: [tsconfigPaths(), react()],
+  plugins: [tsconfigPaths(), react(), tailwindcss()],
 
   build: {
     reportCompressedSize: false,

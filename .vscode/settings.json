@@ -24,5 +24,15 @@
 
   "[scss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+
+  "tailwindCSS.classAttributes": ["class", "className", "tw", "classNames"],
+
+  "tailwindCSS.experimental.classRegex": [
+    ["classes\\(([^)]*)\\)", "'([^']*)'"],
+    ["classes\\(([^)]*)\\)", "\"([^\"]*)\""],
+    ["classes\\(([^)]*)\\)", "`([^`]*)`"]
+  ],
+
+  "tailwindCSS.experimental.configFile": "src/styles/globals.css"
 }

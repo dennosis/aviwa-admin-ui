@@ -1,0 +1,89 @@
+.genericlist {
+  width: 100%;
+  flex-direction: column;
+  margin-left: unset !important;
+  margin-right: unset !important;
+  align-items: stretch !important;
+
+  .item {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .itemInfos {
+      display: flex;
+      flex-direction: column;
+      margin-left: 1rem;
+      overflow: auto;
+
+      >span {
+        margin: 0.5rem;
+      }
+
+      .name {
+        font-family: IBM Plex Sans;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 22px;
+        text-align: left;
+        color: #474747;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .size {
+        font-family: IBM Plex Sans;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0.015em;
+        text-align: left;
+        color: #c2c2c2;
+        white-space: nowrap;
+      }
+    }
+
+    .actions {
+      margin-left: auto;
+      display: flex;
+
+      >button {
+        margin-left: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .actionIconButton {
+        padding: unset !important;
+        color: #7a7a7a !important;
+        background: unset !important;
+        border: unset !important;
+        box-sizing: unset !important;
+
+        &:hover {
+          color: #ea7b22 !important;
+        }
+
+        &:focus {
+          box-shadow: unset !important;
+          border: unset !important;
+        }
+      }
+    }
+  }
+
+  &:global(.list-layout) {
+    .item {
+      border: 1px solid #e4e4e4;
+      border-radius: 4px;
+      padding: 16px;
+      margin-top: 16px;
+      background: #fbfbfb;
+
+      .itemInfos {
+        flex-direction: row;
+        align-items: baseline;
+      }
+    }
+  }
+}
