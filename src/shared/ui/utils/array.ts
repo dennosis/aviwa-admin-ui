@@ -10,3 +10,7 @@ export const isArrayEqual = <T>(
   }
   return array1.every((item, index) => equalityTest(item, array2[index]));
 };
+
+export function wrapArray<T>(maybeArray: T | T[]): T[] {
+  return Array.isArray(maybeArray) ? maybeArray : [maybeArray];
+}
