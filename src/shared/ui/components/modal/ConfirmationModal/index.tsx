@@ -1,8 +1,8 @@
-import { createPortal } from "react-dom";
 import { Modal, ModalPortal } from "@/shared/ui/components/modal/Modal";
 import { ModalCancelButton } from "@/shared/ui/components/modal/ModalCancelButton";
 import type { ConfirmationValueProps } from "@/shared/ui/components/modal/NotificationModalProvider/notification.context";
 import { ButtonRow, Spacer } from "@/shared/ui/components/ButtonRow";
+import { Button } from "@/shared/ui/components/inputs/Button";
 
 interface ConfirmationModalProps {
   value: ConfirmationValueProps;
@@ -14,7 +14,6 @@ export function ConfirmationModal({
   value,
   onModalClose,
 }: ConfirmationModalProps) {
-  const zIndex = 10000;
   const title = value?.title ?? "Suas alterações não foram salvas";
   const description =
     value?.content ??
@@ -29,17 +28,14 @@ export function ConfirmationModal({
   return (
     <Modal visible={!!value} onClose={onClose}>
       <ModalPortal>
-        {createPortal(
-          <div className={`modal-backdrop fade show z-[${zIndex}]`} />,
-          document.body,
-        )}
-
-        <Modal.Content size="sm" align="center" className={`z-[${zIndex}]`}>
+        <Modal.Content size="sm" align="center" className="z-10000">
           <Modal.Header>
-            <span className="text-base leading-5.5 font-semibold">{title}</span>
+            <span className="text-base leading-5.5 font-semibold text-slate-50">
+              {title}
+            </span>
           </Modal.Header>
           <Modal.Body>
-            <span className="text-[13px] leading-5 font-normal text-[#A4A4A4]">
+            <span className="text-input-muted text-[13px] leading-5 font-normal">
               {description}
             </span>
           </Modal.Body>
@@ -47,16 +43,14 @@ export function ConfirmationModal({
             <ButtonRow>
               {!value?.hiddenCancelButton && <ModalCancelButton />}
               <Spacer />
-              <button
-                type="button"
-                className="btn btn-primary"
+              <Button
                 onClick={() => {
                   onModalClose();
                   value.onSucess();
                 }}
               >
                 {textConfirmButton}
-              </button>
+              </Button>
             </ButtonRow>
           </Modal.Footer>
         </Modal.Content>

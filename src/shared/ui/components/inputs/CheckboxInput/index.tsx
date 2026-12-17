@@ -1,7 +1,6 @@
-import clsx from "clsx";
+import { inputCheckClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
-
-import styles from "./styles.module.scss";
 
 interface CheckboxInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -27,10 +26,9 @@ export function CheckboxInput({
 }: CheckboxInputProps) {
   return (
     <label
-      className={clsx(
-        styles.check,
-        disabled && styles.disabled,
-        invalid && styles.invalid,
+      className={twMerge(
+        "inline-flex cursor-pointer items-center gap-2",
+        disabled && "cursor-not-allowed opacity-65",
         className,
       )}
       style={style}
@@ -39,7 +37,7 @@ export function CheckboxInput({
         {...inputProps}
         ref={inputRef}
         type="checkbox"
-        className={styles.input}
+        className={inputCheckClasses}
         checked={checked}
         disabled={disabled}
         aria-invalid={invalid || undefined}

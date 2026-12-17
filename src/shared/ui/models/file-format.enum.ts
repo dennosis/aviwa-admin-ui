@@ -28,10 +28,7 @@ export enum UnknownTypeEnum {
 }
 
 export type FileType =
-  | ImageTypeEnum
-  | ApplicationTypeEnum
-  | TextTypeEnum
-  | UnknownTypeEnum;
+  ImageTypeEnum | ApplicationTypeEnum | TextTypeEnum | UnknownTypeEnum;
 
 export const FILE_TYPE_EXTENSION: Partial<Record<FileType, string>> = {
   [ImageTypeEnum.BMP]: "bpm",

@@ -1,8 +1,7 @@
-import clsx from "clsx";
+import { inputBaseClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import type { InputHTMLAttributes, Ref } from "react";
 import { NumericFormat } from "react-number-format";
-
-import styles from "./styles.module.scss";
 
 interface DecimalInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -34,7 +33,7 @@ export function DecimalInput({
     <NumericFormat
       {...inputProps}
       getInputRef={inputRef}
-      className={clsx(styles.input, invalid && styles.invalid, className)}
+      className={twMerge(inputBaseClasses, className)}
       aria-invalid={invalid || undefined}
       value={value ?? ""}
       inputMode="decimal"

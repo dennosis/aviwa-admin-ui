@@ -10,7 +10,6 @@ import {
   type FileType,
   TextTypeEnum,
 } from "@/shared/ui/models/file-format.enum";
-import styles from "./styles.module.scss";
 
 export function FileTypeIcon({
   type,
@@ -22,7 +21,7 @@ export function FileTypeIcon({
   const height = `${size}rem`; // Corrigido o pequeno erro de sintaxe do operador original
 
   return (
-    <div className={styles.icon} style={{ height }}>
+    <div className="flex" style={{ height }}>
       <Icon type={type} size={size} />
     </div>
   );

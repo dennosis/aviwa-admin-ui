@@ -1,5 +1,5 @@
 import { useDebounceValue } from "@/shared/ui/hooks/debounce-value.hook";
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 import { X } from "lucide-react";
 import {
   type PropsWithChildren,
@@ -100,15 +100,15 @@ function ModalContent({
 
   return (
     <div
-      className={classes(
+      className={twMerge(
         "fixed inset-0 z-50 flex justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm transition-opacity",
         alignClasses[align],
         className,
       )}
     >
       <div
-        className={classes(
-          "dark:bg-zinc-90 flex w-full flex-col overflow-hidden rounded-xl bg-white shadow-2xl",
+        className={twMerge(
+          "border-input-border bg-input-bg flex w-full flex-col overflow-hidden rounded-xl border text-slate-50 shadow-2xl",
           sizeClasses[size],
         )}
         role="dialog"
@@ -132,13 +132,13 @@ function ModalHeader({
 }: PropsWithChildren<ModalHeaderProps>) {
   const { close } = useModal();
   return (
-    <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
+    <div className="border-input-border flex items-center justify-between border-b px-6 py-4">
       <div className="flex-1">{children}</div>
       {closeButton && (
         <button
           type="button"
           onClick={close}
-          className="rounded-lg p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+          className="text-input-muted cursor-pointer rounded-lg border-none bg-transparent p-1 transition-colors hover:bg-white/10 hover:text-slate-50"
           aria-label="Fechar"
         >
           <X className="h-5 w-5" />
@@ -151,20 +151,14 @@ Modal.Header = ModalHeader;
 
 // --- SUBCOMPONENTE: Title ---
 function ModalTitle({ children }: PropsWithChildren) {
-  return (
-    <h6 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-      {children}
-    </h6>
-  );
+  return <h6 className="text-lg font-semibold text-slate-50">{children}</h6>;
 }
 Modal.Title = ModalTitle;
 
 // --- SUBCOMPONENTE: Body ---
 function ModalBody({ children }: PropsWithChildren) {
   return (
-    <div className="dark:text-zinc-30 flex-1 overflow-y-auto p-6 text-zinc-700">
-      {children}
-    </div>
+    <div className="flex-1 overflow-y-auto p-6 text-slate-200">{children}</div>
   );
 }
 Modal.Body = ModalBody;
@@ -172,7 +166,7 @@ Modal.Body = ModalBody;
 // --- SUBCOMPONENTE: Footer ---
 function ModalFooter({ children }: PropsWithChildren) {
   return (
-    <div className="flex items-center justify-end gap-3 border-t border-zinc-200 bg-zinc-50 px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+    <div className="border-input-border flex items-center justify-end gap-3 border-t bg-black/20 px-6 py-4">
       {children}
     </div>
   );

@@ -17,9 +17,8 @@ import { FileTypeIcon } from "@/shared/ui/components/FileTypeIcon";
 import type { GeneralFile } from "@/shared/ui/models/general-file";
 import { createGeneralFileFromFile } from "@/shared/ui/utils/file";
 import { formatByteSize } from "@/shared/ui/utils/string";
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 import { FileUp, Ban, Trash2 } from "lucide-react";
-import styles from "./styles.module.scss";
 
 export type GeneralFileInputProps = FileInputProps<GeneralFile>;
 
@@ -42,7 +41,7 @@ export function GeneralFileInput({
 function GeneralFileInputDescription() {
   return (
     <Description>
-      <FileUp size={1} />
+      <FileUp size={24} />
       <Title>Clique ou arraste para inserir um documento.</Title>
       <RulesDisplay />
     </Description>
@@ -55,33 +54,41 @@ function GeneralFileInputListItems({
   isListLayout?: boolean;
 }) {
   return (
-    <div
-      className={classes([
-        styles.genericlist,
-        isListLayout ? "list-layout" : "",
-      ])}
-    >
+    <div className={"flex w-full flex-col items-stretch"}>
       <Items<GeneralFile> keyProvider={({ name }) => name}>
         {({ deleteItem, item, disabled }) => {
           return (
-            <div className={styles.item}>
+            <div
+              className={twMerge(
+                "relative flex items-center",
+                isListLayout &&
+                  "border-input-border bg-input-bg mt-4 rounded-md border p-4",
+              )}
+            >
               <FileTypeIcon type={item.type} size={isListLayout ? 1 : 3} />
-              <div className={styles.itemInfos}>
-                <span className={styles.name}>{item.name}</span>
+              <div
+                className={twMerge(
+                  "ml-4 flex flex-col overflow-auto [&>span]:m-2",
+                  isListLayout && "flex-row items-baseline",
+                )}
+              >
+                <span className="truncate text-base font-medium text-slate-200">
+                  {item.name}
+                </span>
                 {item?.size && (
-                  <span className={styles.size}>
+                  <span className="text-[13px] font-medium whitespace-nowrap text-slate-500">
                     {formatByteSize(item.size)}
                   </span>
                 )}
               </div>
-              <div className={styles.actions}>
+              <div className="ml-auto flex [&>button]:ml-3 [&>button]:whitespace-nowrap">
                 <FileDownloadButton file={item}>Download</FileDownloadButton>
                 <button
-                  className={styles.actionIconButton}
+                  className="hover:text-primary cursor-pointer border-none bg-transparent p-0 text-slate-400 disabled:cursor-not-allowed"
                   onClick={deleteItem}
                   disabled={disabled}
                 >
-                  {disabled ? <Ban size={1} /> : <Trash2 size={1} />}
+                  {disabled ? <Ban size={16} /> : <Trash2 size={16} />}
                 </button>
               </div>
             </div>

@@ -1,7 +1,7 @@
-import { createPortal } from "react-dom";
 import { Modal, ModalPortal } from "@/shared/ui/components/modal/Modal";
 import type { ApplicationException } from "@/infra/exceptions/application.exception";
 import { TriangleAlert } from "lucide-react";
+import { Button } from "@/shared/ui/components/inputs/Button";
 
 interface DocumentationErrorModalProps {
   onClose: () => void;
@@ -9,7 +9,6 @@ interface DocumentationErrorModalProps {
 }
 
 export function ErrorModal({ onClose, error }: DocumentationErrorModalProps) {
-  const zIndex = 10000;
   const componentTitle = error?.message ?? "Erro interno";
   const componentDescription =
     error?.description ?? "Erro de causa desconhecida";
@@ -17,38 +16,32 @@ export function ErrorModal({ onClose, error }: DocumentationErrorModalProps) {
   return (
     <Modal visible={!!error} onClose={onClose}>
       <ModalPortal>
-        {createPortal(
-          <div className={`modal-backdrop fade show z-[${zIndex}]`} />,
-          document.body,
-        )}
-
-        <Modal.Content size="sm" align="center" className={`z-[${zIndex}]`}>
+        <Modal.Content size="sm" align="center" className="z-10000">
           <Modal.Header>
-            <span className="font-['IBM_Plex_Sans',sans-serif] text-[16px] leading-5.5 font-medium">
+            <span className="text-base leading-5.5 font-semibold text-slate-50">
               {componentTitle}
             </span>
           </Modal.Header>
 
           <Modal.Body>
-            <div className="flex items-center justify-center">
-              <div className="flex items-center justify-center rounded-sm bg-[#E5737380] px-1 pt-1.25 pb-[5.18px]">
-                <TriangleAlert size={1} color="currentColor" />;
+            <div className="flex flex-col items-center gap-3 text-center">
+              <div className="bg-danger/20 text-danger flex items-center justify-center rounded-md p-2">
+                <TriangleAlert size={24} />
               </div>
+              <span className="text-input-muted text-[13px] leading-5 font-normal">
+                {componentDescription}
+              </span>
             </div>
-            <span className="font-['IBM_Plex_Sans',sans-serif] text-[13px] leading-5 font-normal text-[#7A7A7A]">
-              {componentDescription}
-            </span>
           </Modal.Body>
 
           <Modal.Footer>
-            <button
-              type="button"
-              className="btn btn-primary w-full"
+            <Button
+              className="w-full"
               data-testid="close-button"
               onClick={onClose}
             >
               Fechar
-            </button>
+            </Button>
           </Modal.Footer>
         </Modal.Content>
       </ModalPortal>

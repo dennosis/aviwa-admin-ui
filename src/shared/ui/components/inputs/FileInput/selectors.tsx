@@ -1,6 +1,6 @@
 import { useFileInputContext } from "./context";
 import { FILE_TYPE_DESCRIPTION } from "@/shared/ui/models/file-format.enum";
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 import { range } from "lodash";
 import {
   type ButtonHTMLAttributes,
@@ -8,7 +8,6 @@ import {
   type DragEvent,
   useState,
 } from "react";
-import styles from "./styles.module.scss";
 
 interface FileInputSelectorProps {
   resetOnInset?: boolean;
@@ -105,11 +104,14 @@ export function SelectorDropContainer({
     <div
       {...props}
       data-testid="file-input-drop-container"
-      className={classes([
+      className={twMerge([
         className,
-        styles.dragDropContainer,
-        dragging ? styles.dragging : "",
-        disabledContainer ? styles.disabled : "",
+        "border-input-border bg-input-bg relative flex flex-col rounded-md border-2 border-dashed p-6 text-slate-200 shadow-sm transition-colors",
+        !disabledContainer && "hover:border-slate-500 hover:shadow-md",
+        dragging &&
+          !disabledContainer &&
+          "border-primary bg-primary/10 text-primary",
+        disabledContainer && "text-slate-600",
       ])}
     >
       <SelectorButton
@@ -120,7 +122,7 @@ export function SelectorDropContainer({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={styles.selector}
+        className="absolute top-0 left-0 m-0 flex size-full cursor-pointer border-none bg-transparent p-0 disabled:cursor-not-allowed"
       />
       {children}
     </div>

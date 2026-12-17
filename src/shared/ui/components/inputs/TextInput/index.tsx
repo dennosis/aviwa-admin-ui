@@ -1,3 +1,5 @@
+import { inputBaseClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import type { ChangeEvent, FocusEvent, Ref } from "react";
 
 interface TextInputProps {
@@ -52,7 +54,7 @@ export function TextInput({
     readOnly,
     maxLength,
     autoComplete,
-    className,
+    className: twMerge(inputBaseClasses, className),
     style,
     value: value ?? "",
     onChange: handleChange,

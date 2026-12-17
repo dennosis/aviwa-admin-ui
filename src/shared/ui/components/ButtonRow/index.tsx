@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 
 interface ButtonRowProps {
   className?: string;
@@ -20,7 +20,7 @@ export function ButtonRow({
 }: ButtonRowProps) {
   return (
     <div
-      className={classes(
+      className={twMerge(
         "flex grow flex-wrap gap-4 justify-self-stretch max-[600px]:*:grow max-[600px]:*:basis-32",
         alignmentMap[alignment],
         className ?? "",

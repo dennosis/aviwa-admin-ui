@@ -16,7 +16,6 @@ import { FullScreenImage } from "@/shared/ui/components/FullScreenImage";
 import { ImageTypeEnum } from "@/shared/ui/models/file-format.enum";
 import { ImageFile } from "@/shared/ui/models/image-file";
 import { X, FileUp } from "lucide-react";
-import styles from "./styles.module.scss";
 
 export interface ImageInputProps extends FileInputProps<ImageFile> {
   formats?: ImageTypeEnum[];
@@ -61,23 +60,25 @@ export function ImagePreview({
   disabled: boolean;
 }) {
   return (
-    <div className={styles.imageContainer}>
-      <div className={styles.image}>
+    <div className="flex flex-col items-center in-data-slider:m-2">
+      <div className="relative flex max-h-[200px] w-[200px] max-w-[200px]">
         <FullScreenImage src={url} alt={name ?? "Imagem"} />
         {!disabled && (
           <button
             data-testid={`image-preview-delete-[${name}]`}
-            className={styles.delete}
+            className="hover:border-primary hover:text-primary absolute top-1.5 right-1.5 flex size-6 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white p-0 text-slate-500"
             onClick={(event) => {
               event.stopPropagation();
               onDelete?.();
             }}
           >
-            <X size={1} />
+            <X size={16} />
           </button>
         )}
       </div>
-      {name !== undefined && <span className={styles.name}>{name}</span>}
+      {name !== undefined && (
+        <span className="text-xs text-slate-400">{name}</span>
+      )}
     </div>
   );
 }
@@ -104,7 +105,10 @@ function ImageInputMultipleLayout() {
         <ImageInputDescription />
       </SelectorDropContainer>
       <HasItemsDisplay>
-        <div className={styles.slider}>
+        <div
+          data-slider
+          className="border-input-border bg-input-bg mt-4 flex min-w-full grow items-center overflow-auto rounded-md border p-2"
+        >
           <ImageInputListItems />
         </div>
       </HasItemsDisplay>
@@ -115,7 +119,7 @@ function ImageInputMultipleLayout() {
 function ImageInputDescription() {
   return (
     <Description>
-      <FileUp size={1} />
+      <FileUp size={24} />
       <Title>Clique ou arraste para inserir uma imagem.</Title>
       <RulesDisplay>
         {(text) => <>{text}, na proporção ideal 4:3.</>}
@@ -126,7 +130,7 @@ function ImageInputDescription() {
 
 function ImageInputListItems() {
   return (
-    <div className={styles.imageListItems}>
+    <div className="mx-auto flex items-center">
       <Items<ImageFile> keyProvider={({ url }) => url}>
         {({ item, disabled, deleteItem }) => (
           <ImagePreview

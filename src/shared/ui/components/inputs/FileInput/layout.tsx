@@ -2,10 +2,8 @@ import { File, Files, Trash2 } from "lucide-react";
 import { useFileInputContext } from "./context";
 import { ClearButton, SelectorButton } from "./selectors";
 import { getRulesDisplayText } from "@/shared/ui/utils/file";
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 import type { HTMLAttributes, ReactNode } from "react";
-
-import styles from "./styles.module.scss";
 
 export function SingleLayoutDisplay({ children }: { children: ReactNode }) {
   const { multiple } = useFileInputContext();
@@ -39,7 +37,10 @@ export function Description({
     <div
       {...props}
       data-testid="file-input-description"
-      className={classes([styles.description, className ?? ""])}
+      className={twMerge([
+        "mx-auto flex flex-col items-center",
+        className ?? "",
+      ])}
     />
   );
 }
@@ -52,7 +53,10 @@ export function Title({
     <span
       {...props}
       data-testid="file-input-title"
-      className={classes([styles.title, className ?? ""])}
+      className={twMerge([
+        "m-2 text-sm leading-4.5 font-medium tracking-wide",
+        className ?? "",
+      ])}
     />
   );
 }
@@ -78,7 +82,10 @@ export function RulesDisplay({
     <span
       {...props}
       data-testid="file-input-rules"
-      className={classes([styles.rules, className ?? ""])}
+      className={twMerge([
+        "text-[13px] leading-5 tracking-wide",
+        className ?? "",
+      ])}
     >
       {children(displayText)}
     </span>
@@ -90,7 +97,7 @@ export function DefaultLayout() {
   return (
     <div
       data-testid="file-input-default-layout"
-      className={styles.defaultLayout}
+      className="[&>.delete:hover]:text-primary flex items-center [&>.delete]:ml-2 [&>.delete]:cursor-pointer [&>.delete]:border-none [&>.delete]:bg-transparent [&>.delete]:p-0 [&>.delete]:text-slate-400 [&>.file]:ml-2 [&>.file]:text-slate-400"
     >
       <SelectorButton>Selecionar</SelectorButton>
       <HasItemsDisplay>

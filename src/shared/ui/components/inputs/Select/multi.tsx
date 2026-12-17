@@ -70,11 +70,11 @@ function SelectMenuList(props: MenuListProps<unknown, boolean>) {
     <components.MenuList {...props}>
       {children}
       {hasValue && (
-        <div className="flex items-center justify-end border-t border-slate-200 px-2 py-1.5">
+        <div className="border-input-border flex items-center justify-end border-t px-2 py-1.5">
           <button
             type="button"
             onClick={() => clearValue()}
-            className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="text-input-muted inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors hover:bg-white/10 hover:text-slate-50"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Limpar</span>
@@ -95,8 +95,8 @@ function SelectOptionItem(props: OptionProps<unknown, boolean>) {
           aria-hidden="true"
           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
             isSelected
-              ? "border-[#f18a25] bg-[#f18a25] text-white"
-              : "border-[#c2c2c2] bg-white text-transparent"
+              ? "border-primary bg-primary text-primary-text"
+              : "border-input-border bg-input-bg text-transparent"
           }`}
         >
           <Check className="h-3 w-3 stroke-[2.5]" />
@@ -118,7 +118,7 @@ function SelectMultiValue(props: MultiValueProps<unknown, boolean>) {
   if (index === VISIBLE_MULTI_VALUES && total > VISIBLE_MULTI_VALUES) {
     const remaining = total - VISIBLE_MULTI_VALUES;
     return (
-      <span className="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">
+      <span className="inline-flex items-center rounded bg-white/10 px-1.5 py-0.5 text-xs font-medium text-slate-100">
         +{remaining}
       </span>
     );

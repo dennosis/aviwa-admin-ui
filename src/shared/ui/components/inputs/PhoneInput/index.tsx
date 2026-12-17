@@ -1,3 +1,5 @@
+import { inputBaseClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import { PatternFormat } from "react-number-format";
 
 interface PhoneInputProps {
@@ -29,7 +31,7 @@ export function PhoneInput({
       form={form}
       placeholder={placeholder}
       disabled={disabled}
-      className={className}
+      className={twMerge(inputBaseClasses, className)}
       format="(##) #####-####"
       onValueChange={({ value: unmaskedValue }) =>
         onChange(unmaskedValue || null)

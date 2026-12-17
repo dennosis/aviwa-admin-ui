@@ -15,14 +15,12 @@ body {
   --color-secondary: #e5e7eb;
   --color-secondary-hover: #d1d5db;
   --color-secondary-text: #1f2937;
-}
 
-/* Componentes customizados registrados no Tailwind */
-@utility btn-base {
-  padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+
+  --color-input-bg: #0f172a;
+  --color-input-border: #334155;
+  --color-input-muted: #94a3b8;
+  --color-input-disabled: #1e293b;
 }

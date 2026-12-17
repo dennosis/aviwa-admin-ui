@@ -12,8 +12,7 @@ import { useUniqueId } from "@/shared/form/hooks/unique-id.hook";
 import type { FormBaseInputProps } from "@/shared/form/models/props";
 import { getRule } from "@/shared/form/utils/validation";
 import { InputLabel } from "@/shared/ui/components/inputs/InputLabel";
-import { classes } from "@/shared/ui/utils/classes";
-import styles from "./styles.module.scss";
+import { twMerge } from "tailwind-merge";
 
 interface FormInputProps<
   TForm extends FieldValues,
@@ -115,12 +114,12 @@ export function FormInputContainer({
   children,
 }: FormInputContainerProps) {
   return (
-    <div className={classes(styles.inputContainer, className)}>
+    <div className={twMerge("group", className)}>
       {label && (
         <InputLabel
           htmlFor={htmlFor}
           required={required}
-          className={styles.label}
+          className="group-focus-within:text-primary"
         >
           {label}
         </InputLabel>

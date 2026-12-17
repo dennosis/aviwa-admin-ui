@@ -1,3 +1,5 @@
+import { inputBaseClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import { NumericFormat } from "react-number-format";
 
 interface IntegerInputProps {
@@ -35,7 +37,7 @@ export function IntegerInput({
       form={form}
       placeholder={placeholder}
       disabled={disabled}
-      className={className}
+      className={twMerge(inputBaseClasses, className)}
       allowNegative={allowNegative}
       decimalScale={0}
       onValueChange={({ floatValue }) => onChange(floatValue ?? null)}

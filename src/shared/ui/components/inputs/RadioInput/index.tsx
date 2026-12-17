@@ -1,3 +1,5 @@
+import { inputCheckClasses } from "@/shared/ui/components/inputs/input-styles";
+import { twMerge } from "tailwind-merge";
 import { isNil } from "lodash";
 import type { ComponentProps, ReactNode } from "react";
 import type { Primitive } from "react-hook-form";
@@ -39,9 +41,13 @@ export function RadioInput<TItem>({
       {items.map((item) => {
         const id = htmlIdBy?.(item) ?? uuid();
         return (
-          <div key={trackBy(item) as string}>
+          <div
+            key={trackBy(item) as string}
+            className="flex items-center gap-2"
+          >
             <input
               {...inputProps}
+              className={twMerge(inputCheckClasses, inputProps.className)}
               id={id}
               type="radio"
               value={trackBy(item) as string}

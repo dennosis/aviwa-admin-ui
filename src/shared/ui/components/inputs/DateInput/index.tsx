@@ -1,3 +1,4 @@
+import { inputBaseClasses } from "@/shared/ui/components/inputs/input-styles";
 //TODO: verificar um compoennte melhor
 import { useForkedRef } from "@/shared/ui/hooks/fork-ref.hook";
 import {
@@ -7,7 +8,7 @@ import {
   renderTimeViewClock,
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
 import { isValid } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -18,8 +19,6 @@ import {
   forwardRef,
   useState,
 } from "react";
-
-import styles from "./styles.module.scss";
 
 export type DateInputMode = "date" | "datetime";
 
@@ -64,7 +63,7 @@ const DateTextField = forwardRef<HTMLDivElement, DateTextFieldProps>(
           {...inputProps}
           ref={inputRef}
           type="text"
-          className={clsx(styles.input, error && styles.invalid, className)}
+          className={twMerge(inputBaseClasses, className)}
           aria-invalid={error || undefined}
         />
       </div>

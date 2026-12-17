@@ -1,11 +1,12 @@
 import type { ComponentProps, MouseEvent } from "react";
+import { Button } from "@/shared/ui/components/inputs/Button";
 import { useFileBlob } from "@/shared/hooks/file-blob.hook";
 import { FILE_TYPE_DESCRIPTION } from "@/shared/ui/models/file-format.enum";
 import type { GeneralFile } from "@/shared/ui/models/general-file";
 import { download } from "@/shared/ui/utils/file";
 
 type FileDownloadButtonProps = Omit<
-  ComponentProps<"button">,
+  ComponentProps<typeof Button>,
   "onClick" | "type"
 > & {
   file: GeneralFile;
@@ -36,13 +37,8 @@ export function FileDownloadButton({
   };
 
   return (
-    <button
-      {...props}
-      type="button"
-      disabled={disabled || isPending}
-      onClick={handleClick}
-    >
+    <Button {...props} disabled={disabled || isPending} onClick={handleClick}>
       {children}
-    </button>
+    </Button>
   );
 }

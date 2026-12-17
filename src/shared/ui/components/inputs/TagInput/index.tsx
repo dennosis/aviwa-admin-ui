@@ -1,7 +1,6 @@
-import { classes } from "@/shared/ui/utils/classes";
+import { twMerge } from "tailwind-merge";
 import { X } from "lucide-react";
 import { type ComponentRef, useEffect, useRef } from "react";
-import styles from "./styles.module.scss";
 
 interface TagInputProps {
   id?: string;
@@ -71,10 +70,10 @@ export function TagInput({
 
   return (
     <div
-      className={classes(
-        "form-control",
-        disabled && "disabled",
-        styles.inputContainer,
+      className={twMerge(
+        "border-input-border bg-input-bg flex flex-wrap gap-1 rounded-md border transition-[border-color,box-shadow]",
+        "focus-within:border-primary focus-within:ring-primary/25 focus-within:ring-4",
+        disabled && "cursor-not-allowed opacity-65",
       )}
     >
       {taggedItems.map((item, index) => (
@@ -104,7 +103,7 @@ export function TagInput({
           }
         }}
         onBlur={() => addTaggedItem()}
-        className={styles.input}
+        className="placeholder:text-input-muted min-w-24 grow border-none bg-transparent px-3 py-1.5 text-inherit outline-none disabled:cursor-not-allowed"
         ref={inputRef}
       />
     </div>
@@ -118,10 +117,18 @@ interface TagItemProps {
 
 function TagItem({ value, onRemove }: TagItemProps) {
   return (
-    <div className={styles.tagItem} data-testid="tag-item">
-      <span>{value}</span>
-      <button type="button" onClick={() => onRemove()}>
-        <X size={0.5} />
+    <div
+      className="flex items-center justify-center rounded-sm bg-white/10 text-[85%]"
+      data-testid="tag-item"
+    >
+      <span className="px-1.5 py-0.5 whitespace-pre select-none">{value}</span>
+      <button
+        type="button"
+        aria-label={`Remover ${value}`}
+        className="hover:bg-danger/20 hover:text-danger h-full cursor-pointer rounded-r-sm border-none bg-transparent px-1 py-0.5"
+        onClick={() => onRemove()}
+      >
+        <X size={12} />
       </button>
     </div>
   );

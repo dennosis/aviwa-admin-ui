@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-import { classes } from "@/shared/ui/utils/classes";
-import styles from "./styles.module.scss";
+import { twMerge } from "tailwind-merge";
 
 interface InputLabelProps {
   htmlFor?: string;
@@ -17,7 +16,10 @@ export function InputLabel({
   children,
 }: InputLabelProps) {
   return (
-    <label htmlFor={htmlFor} className={classes(styles.label, className)}>
+    <label
+      htmlFor={htmlFor}
+      className={twMerge("mb-2 inline-block text-sm font-medium", className)}
+    >
       {children} {required && "*"}
     </label>
   );
