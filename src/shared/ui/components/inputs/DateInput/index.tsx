@@ -5,6 +5,7 @@ import {
   DesktopDatePicker,
   DesktopDateTimePicker,
   LocalizationProvider,
+  Unstable_PickersSectionList as PickersSectionList,
   renderTimeViewClock,
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -12,9 +13,14 @@ import { twMerge } from "tailwind-merge";
 import { isValid } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
-  type HTMLAttributes,
+  type ClipboardEventHandler,
+  type ComponentProps,
+  type FocusEventHandler,
+  type FormEventHandler,
   type InputHTMLAttributes,
+  type KeyboardEventHandler,
   type MouseEvent,
+  type MouseEventHandler,
   type Ref,
   forwardRef,
   useState,
@@ -36,35 +42,104 @@ interface DateInputProps extends Pick<
   "data-testid"?: string;
 }
 
-// Tipagem estrita e explícita para evitar qualquer 'any' e resolver as propriedades do slot
-interface DateTextFieldProps extends HTMLAttributes<HTMLDivElement> {
-  ownerState?: unknown;
+// Campo baseado em PickersSectionList (estrutura exigida pelo MUI X v9)
+type SectionListProps = ComponentProps<typeof PickersSectionList>;
+
+interface DateTextFieldProps
+  extends Pick<
+    SectionListProps,
+    "elements" | "sectionListRef" | "contentEditable"
+  > {
   error?: boolean;
+  disabled?: boolean;
   className?: string;
+  id?: string;
+  name?: string;
+  value?: string;
+  tabIndex?: number;
   inputRef?: Ref<HTMLInputElement>;
+  InputProps?: { ref?: Ref<Element> };
   inputProps?: InputHTMLAttributes<HTMLInputElement>;
-  InputProps?: {
-    ref?: Ref<Element>;
-    [key: string]: unknown;
-  };
+  onChange?: InputHTMLAttributes<HTMLInputElement>["onChange"];
+  onClick?: MouseEventHandler<HTMLDivElement>;
+  onMouseDown?: MouseEventHandler<HTMLDivElement>;
+  onInput?: FormEventHandler<HTMLDivElement>;
+  onPaste?: ClipboardEventHandler<HTMLDivElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
+  onFocus?: FocusEventHandler<HTMLDivElement>;
+  onBlur?: FocusEventHandler<HTMLDivElement>;
+  "data-testid"?: string;
 }
 
 const DateTextField = forwardRef<HTMLDivElement, DateTextFieldProps>(
   function DateTextField(
-    { InputProps, inputRef, inputProps, error, className, ...rest },
+    {
+      elements,
+      sectionListRef,
+      contentEditable,
+      error,
+      disabled,
+      className,
+      id,
+      name,
+      value,
+      tabIndex,
+      inputRef,
+      inputProps,
+      InputProps,
+      onChange,
+      onClick,
+      onMouseDown,
+      onInput,
+      onPaste,
+      onKeyDown,
+      onFocus,
+      onBlur,
+      "data-testid": testId,
+    },
     ref,
   ) {
     // O container é a âncora do popper do MUI
     const containerRef = useForkedRef(ref, InputProps?.ref ?? null);
 
     return (
-      <div ref={containerRef} {...rest}>
+      <div
+        ref={containerRef}
+        data-testid={testId}
+        aria-invalid={error || undefined}
+        aria-disabled={disabled || undefined}
+        className={twMerge(
+          inputBaseClasses,
+          "flex items-center focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/25",
+          error && "border-danger focus-within:ring-danger/25",
+          className,
+        )}
+        onClick={onClick}
+        onMouseDown={onMouseDown}
+      >
+        <PickersSectionList
+          sectionListRef={sectionListRef}
+          elements={elements}
+          contentEditable={contentEditable}
+          tabIndex={tabIndex}
+          onInput={onInput}
+          onPaste={onPaste}
+          onKeyDown={onKeyDown}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          className="flex w-full outline-0"
+        />
         <input
           {...inputProps}
           ref={inputRef}
-          type="text"
-          className={twMerge(inputBaseClasses, className)}
-          aria-invalid={error || undefined}
+          id={id}
+          name={name}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="sr-only"
         />
       </div>
     );

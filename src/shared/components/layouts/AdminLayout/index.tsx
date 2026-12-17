@@ -12,14 +12,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const { user, logout } = useAuthStore();
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-black">
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-50">
       {/* Header / Navbar */}
-      <header className="flex items-center justify-between border-b border-slate-800 bg-slate-900/50 px-6 py-4 backdrop-blur">
+      <header className="flex items-center justify-between border-input-border bg-input-bg/50 border-b px-6 py-4 backdrop-blur">
         <div className="flex items-center gap-2">
-          <div className="rounded-lg bg-indigo-600 p-2">
-            <Zap className="h-5 w-5 text-white" />
+          <div className="bg-primary rounded-lg p-2">
+            <Zap className="h-5 w-5 text-primary-text" />
           </div>
-          <span className="from-white to-slate-400 bg-clip-text text-xl font-bold tracking-tight text-transparent">
+          <span className="text-xl font-bold tracking-tight text-slate-50">
             AVIWA Admin
           </span>
         </div>
@@ -27,13 +27,13 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <div className="flex items-center gap-4">
           <div className="text-right text-sm">
             <p className="font-medium">{user?.name || "Desenvolvedor"}</p>
-            <p className="text-xs text-slate-400">
+            <p className="text-input-muted text-xs">
               {user?.email || "dev@aviwa.com"}
             </p>
           </div>
           <button
             onClick={logout}
-            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-rose-400"
+            className="text-input-muted hover:bg-input-disabled hover:text-danger focus-visible:outline-primary cursor-pointer rounded-lg p-2 transition-colors focus:outline-0 focus-visible:outline-2"
             title="Sair"
           >
             <LogOut className="h-5 w-5" />
