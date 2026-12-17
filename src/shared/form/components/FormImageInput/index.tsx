@@ -1,21 +1,34 @@
+import type { FieldPathByValue, FieldValues } from "react-hook-form";
+
 import { FormInput } from "@/shared/form/components/FormInput";
-import type { FormBaseInputProps } from "@/shared/form/models/props";
 import {
   ImageInput,
   type ImageInputProps,
-} from "@/shared/ui/components/ImageInput";
+} from "@/shared/ui/components/inputs/ImageInput";
+import type { FormBaseInputProps } from "@/shared/form/models/props";
 import type { ImageFile } from "@/shared/ui/models/image-file";
-import type { FieldPath } from "react-hook-form";
 
-interface FormImageInputProps<TForm, TName extends FieldPath<TForm>>
+interface FormImageInputProps<
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<
+    TForm,
+    ImageFile | ImageFile[] | null | undefined
+  >,
+>
   extends
     FormBaseInputProps<TForm, TName>,
-    Omit<ImageInputProps, "onChange" | "disabled"> {}
+    Omit<ImageInputProps, "value" | "onChange" | "disabled"> {
+  disabled?: boolean;
+}
 
 export function FormImageInput<
-  TForm = never,
-  TName extends FieldPath<TForm> = never,
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<
+    TForm,
+    ImageFile | ImageFile[] | null | undefined
+  >,
 >({
+  disabled,
   formats,
   maxCount,
   maxSize,
@@ -25,19 +38,20 @@ export function FormImageInput<
   ...inputProps
 }: FormImageInputProps<TForm, TName>) {
   return (
-    <FormInput<TForm, TName> {...inputProps}>
-      {({ value, onChange, disabled }) => (
+    <FormInput<TForm, TName> {...inputProps} disabled={disabled}>
+      {({ value, onChange }) => (
         <ImageInput
           formats={formats}
           maxCount={maxCount}
           maxSize={maxSize}
-          value={value as ImageFile | ImageFile[]}
+          value={value as ImageFile | ImageFile[] | undefined}
           onChange={onChange}
           disabled={disabled}
           confirmActions={confirmActions}
-          children={children}
           multiple={multiple}
-        />
+        >
+          {children}
+        </ImageInput>
       )}
     </FormInput>
   );

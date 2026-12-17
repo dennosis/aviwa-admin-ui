@@ -1,40 +1,50 @@
+import type { FieldPathByValue, FieldValues } from "react-hook-form";
+
 import { FormInput } from "@/shared/form/components/FormInput";
 import type { FormBaseInputProps } from "@/shared/form/models/props";
 import {
   FileInput,
   type FileInputProps,
 } from "@/shared/ui/components/inputs/FileInput";
-import type { FieldPath } from "react-hook-form";
 
-interface FormFileInputProps<TForm, TName extends FieldPath<TForm>>
+interface FormFileInputProps<
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, File | File[] | null | undefined>,
+>
   extends
     FormBaseInputProps<TForm, TName>,
-    Omit<FileInputProps, "onChange" | "disabled"> {}
+    Omit<FileInputProps, "value" | "onChange" | "disabled"> {
+  disabled?: boolean;
+}
 
 export function FormFileInput<
-  TForm = never,
-  TName extends FieldPath<TForm> = never,
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, File | File[] | null | undefined>,
 >({
   formats,
   maxCount,
   maxSize,
+  multiple,
   confirmActions,
+  disabled,
   children,
   ...inputProps
 }: FormFileInputProps<TForm, TName>) {
   return (
-    <FormInput<TForm, TName> {...inputProps}>
-      {({ value, onChange, disabled }) => (
+    <FormInput<TForm, TName> {...inputProps} disabled={disabled}>
+      {({ value, onChange }) => (
         <FileInput
           formats={formats}
           maxCount={maxCount}
           maxSize={maxSize}
-          value={value as File | File[]}
-          onChange={onChange}
-          disabled={disabled}
+          multiple={multiple}
           confirmActions={confirmActions}
-          children={children}
-        />
+          disabled={disabled}
+          value={value as File | File[] | undefined}
+          onChange={onChange}
+        >
+          {children}
+        </FileInput>
       )}
     </FormInput>
   );

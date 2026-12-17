@@ -1,73 +1,68 @@
+import type { ReactNode } from "react";
+import type { FieldPathByValue, FieldValues } from "react-hook-form";
+
 import { FormInput } from "@/shared/form/components/FormInput";
 import type { FormBaseInputProps } from "@/shared/form/models/props";
-import { MultiSelect } from "@/shared/ui/components/Select/multi";
-import { SelectProperties } from "@/shared/ui/components/Select/properties";
-import SelectInput from "@components/SelectInput";
-import { identity } from "lodash";
-import type { ReactNode } from "react";
-import type { FieldPath, FieldPathValue } from "react-hook-form";
+import { MultiSelect } from "@/shared/ui/components/inputs/Select/multi";
+import {
+  OptionList,
+  type TrackBy,
+} from "@/shared/ui/components/inputs/Select/option-list";
+import { SelectProperties } from "@/shared/ui/components/inputs/Select/properties";
 
-type UnwrapArray<A> = A extends unknown[] ? UnwrapArray<A[number]> : A;
-
-type OptionLabelCallback<T> = (item: UnwrapArray<T>) => string;
-
-type FormMultiSelectProps<
-  TForm,
-  TName extends FieldPath<TForm>,
-> = FormBaseInputProps<TForm, TName> & {
-  items?: FieldPathValue<TForm, TName>;
+interface FormMultiSelectProps<
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, unknown[] | null | undefined>,
+  TItem,
+> extends FormBaseInputProps<TForm, TName> {
+  items?: TItem[];
   placeholder?: string;
   disabled?: boolean;
   loading?: boolean;
-  optionLabel?: OptionLabelCallback<FieldPathValue<TForm, TName>>;
-  trackBy?: (item: unknown) => unknown;
+  optionLabel?: (item: TItem) => string;
+  trackBy?: TrackBy<TItem>;
   children?: ReactNode;
-};
+}
+
 export function FormMultiSelect<
-  TForm = never,
-  TName extends FieldPath<TForm> = FieldPath<TForm>,
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, unknown[] | null | undefined>,
+  TItem = unknown,
 >({
   items,
   placeholder,
   optionLabel,
   disabled,
   loading,
-  trackBy = identity,
+  trackBy = (item) => item as ReturnType<TrackBy<TItem>>,
   children,
   ...inputProps
-}: FormMultiSelectProps<TForm, TName>) {
+}: FormMultiSelectProps<TForm, TName, TItem>) {
   return (
     <FormInput<TForm, TName> {...inputProps} disabled={disabled}>
-      {({ id, value, formId, onChange }) => {
-        if (children) {
-          return (
-            <SelectProperties form={formId} inputId={id}>
-              <MultiSelect
-                disabled={disabled}
-                value={value as any}
-                onChange={(values) => onChange(values.map(trackBy))}
-              >
-                {children}
-              </MultiSelect>
-            </SelectProperties>
-          );
-        }
-        return (
-          <SelectInput<any>
-            isMulti
-            inputId={id}
-            sortedBy=""
-            form={formId}
-            value={(value as any) ?? []}
-            onChange={onChange}
-            items={items as any[]}
-            isDisabled={disabled}
-            isLoading={loading}
-            placeholder={placeholder || "Selecione..."}
-            labelMapper={optionLabel}
-          />
-        );
-      }}
+      {({ id, name, value, formId, onChange }) => (
+        <SelectProperties
+          form={formId}
+          inputId={id}
+          name={name}
+          isLoading={loading}
+          placeholder={placeholder ?? "Selecione..."}
+        >
+          <MultiSelect<TItem>
+            disabled={disabled}
+            value={(value as TItem[] | null | undefined) ?? []}
+            onChange={(values) => onChange(values.map(trackBy))}
+          >
+            {children ?? (
+              <OptionList
+                items={items ?? []}
+                trackBy={trackBy}
+                getOptionLabel={optionLabel}
+              />
+            )}
+          </MultiSelect>
+        </SelectProperties>
+      )}
     </FormInput>
   );
 }

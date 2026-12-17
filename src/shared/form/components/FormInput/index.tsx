@@ -1,26 +1,25 @@
-import { CFormLabel } from "@coreui/react";
 import { type ReactElement, useEffect, useRef } from "react";
 import {
   type ControllerRenderProps,
   type FieldPath,
+  type FieldValues,
   useController,
   useFormContext,
 } from "react-hook-form";
 
-import { useFormConfig } from "@/shared/form/components/Form";
+import { useFormConfig } from "@/shared/form/components/Form/form-config.context";
 import { useUniqueId } from "@/shared/form/hooks/unique-id.hook";
 import type { FormBaseInputProps } from "@/shared/form/models/props";
 import { getRule } from "@/shared/form/utils/validation";
-import { classes } from "@/shared/ui/utils/string";
+import { InputLabel } from "@/shared/ui/components/inputs/InputLabel";
+import { classes } from "@/shared/ui/utils/classes";
 import styles from "./styles.module.scss";
 
-type FormInputProps<TForm, TName extends FieldPath<TForm>> = FormBaseInputProps<
-  TForm,
-  TName
-> & {
+interface FormInputProps<
+  TForm extends FieldValues,
+  TName extends FieldPath<TForm>,
+> extends FormBaseInputProps<TForm, TName> {
   id?: string;
-  name: TName;
-  disabled?: boolean;
   className?: string;
   children: (
     props: ControllerRenderProps<TForm, TName> & {
@@ -29,11 +28,11 @@ type FormInputProps<TForm, TName extends FieldPath<TForm>> = FormBaseInputProps<
       formId?: string;
     },
   ) => ReactElement;
-};
+}
 
 export function FormInput<
-  TForm = never,
-  TName extends FieldPath<TForm> = never,
+  TForm extends FieldValues,
+  TName extends FieldPath<TForm>,
 >({
   id: providedId,
   label,
@@ -62,14 +61,15 @@ export function FormInput<
     rules: newRules,
     shouldUnregister,
   });
+  const { onChange: setFieldValue } = field;
   const disabledValueRef = useRef(field.value);
   useEffect(() => {
     if (disabled) {
-      field.onChange(undefined);
+      setFieldValue(undefined);
     } else if (disabledValueRef.current) {
-      field.onChange(disabledValueRef.current);
+      setFieldValue(disabledValueRef.current);
     }
-  }, [disabled]);
+  }, [disabled, setFieldValue]);
 
   if (!disabled || field.value !== undefined) {
     disabledValueRef.current = field.value;
@@ -117,9 +117,13 @@ export function FormInputContainer({
   return (
     <div className={classes(styles.inputContainer, className)}>
       {label && (
-        <CFormLabel htmlFor={htmlFor} className={styles.label}>
-          {label} {required && "*"}
-        </CFormLabel>
+        <InputLabel
+          htmlFor={htmlFor}
+          required={required}
+          className={styles.label}
+        >
+          {label}
+        </InputLabel>
       )}
       {children}
     </div>

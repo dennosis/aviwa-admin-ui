@@ -1,19 +1,20 @@
+import type { FieldPathByValue, FieldValues } from "react-hook-form";
+
 import { FormInput } from "@/shared/form/components/FormInput";
+import { PhoneInput } from "@/shared/ui/components/inputs/PhoneInput";
 import type { FormBaseInputProps } from "@/shared/form/models/props";
-import { PhoneInput } from "@/shared/ui/components/PhoneInput";
-import type { FieldPath, FieldPathByValue } from "react-hook-form";
 
 interface FormPhoneInputProps<
-  TForm,
-  TName extends FieldPath<TForm>,
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, string>,
 > extends FormBaseInputProps<TForm, TName> {
   placeholder?: string;
   disabled?: boolean;
 }
 
 export function FormPhoneInput<
-  TForm = never,
-  TName extends FieldPathByValue<TForm, string> = never,
+  TForm extends FieldValues,
+  TName extends FieldPathByValue<TForm, string>,
 >({ placeholder, disabled, ...inputProps }: FormPhoneInputProps<TForm, TName>) {
   return (
     <FormInput<TForm, TName> {...inputProps} disabled={disabled}>
@@ -22,7 +23,7 @@ export function FormPhoneInput<
           id={id}
           name={name}
           form={formId}
-          placeholder={placeholder || inputProps.label}
+          placeholder={placeholder ?? inputProps.label}
           disabled={disabled}
           value={value as string}
           onChange={onChange}
@@ -31,5 +32,3 @@ export function FormPhoneInput<
     </FormInput>
   );
 }
-
-FormPhoneInput.PATTERN = /\d{10,11}/;

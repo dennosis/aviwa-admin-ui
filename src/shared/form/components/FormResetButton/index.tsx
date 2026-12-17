@@ -1,12 +1,8 @@
-import { useFormConfig } from "@/shared/form/components/Form";
-import { CButton } from "@coreui/react";
+import { useFormConfig } from "@/shared/form/components/Form/form-config.context";
 import type { ComponentProps } from "react";
 import { useFormContext } from "react-hook-form";
 
-type FormResetButtonProps = Omit<
-  ComponentProps<typeof CButton>,
-  "onClick" | "type"
->;
+type FormResetButtonProps = Omit<ComponentProps<"button">, "onClick" | "type">;
 
 export function FormResetButton({
   children = "Limpar",
@@ -16,8 +12,7 @@ export function FormResetButton({
   const { formId } = useFormConfig();
 
   return (
-    <CButton
-      color="secondary"
+    <button
       form={formId}
       {...props}
       type="reset"
@@ -27,6 +22,6 @@ export function FormResetButton({
       }}
     >
       {children}
-    </CButton>
+    </button>
   );
 }
