@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ApplicationException } from "@/infra/exceptions/application.exception";
 import { AdminLayout } from "@/shared/components/layouts/AdminLayout";
+import { FormPage } from "@/shared/components/layouts/FormPage";
 import { Form } from "@/shared/form/components/Form";
 import { FormCheckboxInput } from "@/shared/form/components/FormCheckboxInput";
 import { FormDateInput } from "@/shared/form/components/FormDateInput";
@@ -334,114 +335,122 @@ export function DesignSystemPage() {
   return (
     <AdminLayout>
       <NotificationModalProvider>
-        <h1>Design System</h1>
-        <Form<DesignSystemForm>
-          className="space-y-4"
-          defaultValues={defaultValues as DesignSystemForm}
-          onSubmit={(values) => {
-            console.log(values);
-            setSubmitted(values);
-          }}
-          onInvalid={(errors) => console.log("invalid", errors)}
-        >
-          <section className="space-y-4">
-            <h2>Texto</h2>
-            <FormTextInput<DesignSystemForm, "text">
-              name="text"
-              label="Texto"
-              rules={{ required: "Campo obrigatório" }}
-            />
-            <FormTextInput<DesignSystemForm, "textarea">
-              name="textarea"
-              label="Texto longo"
-              type="textarea"
-              maxLength={200}
-            />
-            <FormEmailInput<DesignSystemForm, "email">
-              name="email"
-              label="E-mail"
-              rules={{ required: "Campo obrigatório" }}
-            />
-            <FormPhoneInput<DesignSystemForm, "phone">
-              name="phone"
-              label="Telefone"
-            />
-            <FormIntegerInput<DesignSystemForm, "integer">
-              name="integer"
-              label="Inteiro"
-            />
-            <FormDecimalInput<DesignSystemForm, "decimal">
-              name="decimal"
-              label="Decimal"
-              precision={2}
-            />
-            <FormTagInput<DesignSystemForm, "tags"> name="tags" label="Tags" />
-          </section>
+        <FormPage>
+          <Form<DesignSystemForm>
+            defaultValues={defaultValues as DesignSystemForm}
+            onSubmit={(values) => {
+              console.log(values);
+              setSubmitted(values);
+            }}
+            onInvalid={(errors) => console.log("invalid", errors)}
+          >
+            <FormPage.Header>Design System</FormPage.Header>
+            <FormPage.Body>
+              <section className="space-y-4">
+                <h2>Texto</h2>
+                <FormTextInput<DesignSystemForm, "text">
+                  name="text"
+                  label="Texto"
+                  rules={{ required: "Campo obrigatório" }}
+                />
+                <FormTextInput<DesignSystemForm, "textarea">
+                  name="textarea"
+                  label="Texto longo"
+                  type="textarea"
+                  maxLength={200}
+                />
+                <FormEmailInput<DesignSystemForm, "email">
+                  name="email"
+                  label="E-mail"
+                  rules={{ required: "Campo obrigatório" }}
+                />
+                <FormPhoneInput<DesignSystemForm, "phone">
+                  name="phone"
+                  label="Telefone"
+                />
+                <FormIntegerInput<DesignSystemForm, "integer">
+                  name="integer"
+                  label="Inteiro"
+                />
+                <FormDecimalInput<DesignSystemForm, "decimal">
+                  name="decimal"
+                  label="Decimal"
+                  precision={2}
+                />
+                <FormTagInput<DesignSystemForm, "tags">
+                  name="tags"
+                  label="Tags"
+                />
+              </section>
 
-          <section className="space-y-4">
-            <h2>Data</h2>
-            <FormDateInput<DesignSystemForm, "date"> name="date" label="Data" />
-            <FormDateInput<DesignSystemForm, "datetime">
-              name="datetime"
-              label="Data e hora"
-              mode="datetime"
-            />
-          </section>
+              <section className="space-y-4">
+                <h2>Data</h2>
+                <FormDateInput<DesignSystemForm, "date">
+                  name="date"
+                  label="Data"
+                />
+                <FormDateInput<DesignSystemForm, "datetime">
+                  name="datetime"
+                  label="Data e hora"
+                  mode="datetime"
+                />
+              </section>
 
-          <section className="space-y-4">
-            <h2>Seleção</h2>
-            <FormCheckboxInput<DesignSystemForm, "checkbox">
-              name="checkbox"
-              label="Checkbox"
-              trueAs={true}
-              falseAs={false}
-            />
-            <FormToggleInput<DesignSystemForm, "toggle">
-              name="toggle"
-              label="Toggle"
-              trueAs={true}
-              falseAs={false}
-            />
-            <FormRadioInput<DesignSystemForm, "radio", string>
-              name="radio"
-              label="Radio"
-              items={OPTIONS}
-              trackBy={(item) => item}
-            >
-              {(item) => item}
-            </FormRadioInput>
-            <FormSelect<DesignSystemForm, "select", string>
-              name="select"
-              label="Select"
-              items={OPTIONS}
-              rules={{ required: "Campo obrigatório" }}
-            />
-            <FormMultiSelect<DesignSystemForm, "multiSelect", string>
-              name="multiSelect"
-              label="Multi Select"
-              items={OPTIONS}
-            />
-          </section>
+              <section className="space-y-4">
+                <h2>Seleção</h2>
+                <FormCheckboxInput<DesignSystemForm, "checkbox">
+                  name="checkbox"
+                  label="Checkbox"
+                  trueAs={true}
+                  falseAs={false}
+                />
+                <FormToggleInput<DesignSystemForm, "toggle">
+                  name="toggle"
+                  label="Toggle"
+                  trueAs={true}
+                  falseAs={false}
+                />
+                <FormRadioInput<DesignSystemForm, "radio", string>
+                  name="radio"
+                  label="Radio"
+                  items={OPTIONS}
+                  trackBy={(item) => item}
+                >
+                  {(item) => item}
+                </FormRadioInput>
+                <FormSelect<DesignSystemForm, "select", string>
+                  name="select"
+                  label="Select"
+                  items={OPTIONS}
+                  rules={{ required: "Campo obrigatório" }}
+                />
+                <FormMultiSelect<DesignSystemForm, "multiSelect", string>
+                  name="multiSelect"
+                  label="Multi Select"
+                  items={OPTIONS}
+                />
+              </section>
 
-          <section className="space-y-4">
-            <h2>Arquivos</h2>
-            <FormGeneralFileInput<DesignSystemForm, "files">
-              name="files"
-              label="Arquivos"
-              multiple
-            />
-            <FormImageInput<DesignSystemForm, "images">
-              name="images"
-              label="Imagens"
-              multiple
-            />
-          </section>
-
-          <div className="flex gap-2">
-            <Button type="submit">Enviar</Button>
-            <FormResetButton />
-          </div>
-        </Form>
+              <section className="space-y-4">
+                <h2>Arquivos</h2>
+                <FormGeneralFileInput<DesignSystemForm, "files">
+                  name="files"
+                  label="Arquivos"
+                  multiple
+                />
+                <FormImageInput<DesignSystemForm, "images">
+                  name="images"
+                  label="Imagens"
+                  multiple
+                />
+              </section>
+            </FormPage.Body>
+            <FormPage.Actions>
+              <Button type="submit">Enviar</Button>
+              <FormResetButton />
+            </FormPage.Actions>
+          </Form>
+        </FormPage>
 
         <TableExamples />
         <ModalExamples />
