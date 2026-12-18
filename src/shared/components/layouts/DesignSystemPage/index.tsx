@@ -18,6 +18,16 @@ import { FormSelect } from "@/shared/form/components/FormSelect";
 import { FormTagInput } from "@/shared/form/components/FormTagInput";
 import { FormTextInput } from "@/shared/form/components/FormTextInput";
 import { FormToggleInput } from "@/shared/form/components/FormToggleInput";
+import { BooleanColumn } from "@/shared/ui/components/DataTable/columns/BooleanColumn";
+import {
+  Column,
+  DataTable,
+  DataTableScroll,
+} from "@/shared/ui/components/DataTable";
+import { withLocalSorting } from "@/shared/ui/components/DataTable/extensions/sortable-local";
+import { withMultipleSelection } from "@/shared/ui/components/DataTable/extensions/multiple-selection";
+import { withSingleSelection } from "@/shared/ui/components/DataTable/extensions/single-selection";
+import { InfiniteScroll } from "@/shared/ui/components/InfiniteScroll";
 import { Button } from "@/shared/ui/components/inputs/Button";
 import { Modal, ModalPortal } from "@/shared/ui/components/modal/Modal";
 import { ModalCancelButton } from "@/shared/ui/components/modal/ModalCancelButton";
@@ -63,6 +73,158 @@ const defaultValues: Partial<DesignSystemForm> = {
   multiSelect: [],
   tags: [],
 };
+
+interface Person {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  active: boolean;
+}
+
+const ROLES = ["Admin", "Editor", "Leitor"];
+
+const makePeople = (start: number, count: number): Person[] =>
+  Array.from({ length: count }, (_, i) => {
+    const id = start + i;
+    return {
+      id,
+      name: `Pessoa ${id}`,
+      email: `pessoa${id}@exemplo.com`,
+      role: ROLES[id % ROLES.length],
+      active: id % 3 !== 0,
+    };
+  });
+
+const PEOPLE = makePeople(1, 8);
+
+const personKey = (person: Person) => person.id;
+
+const SortableTable = withLocalSorting<Person>(DataTable);
+const SelectableTable = withMultipleSelection(DataTable<Person>);
+const SingleSelectTable = withSingleSelection(DataTable<Person>);
+
+const statusBadge = (active: boolean) => (
+  <span
+    className={
+      active
+        ? "bg-primary/25 rounded-full px-2 py-0.5 text-xs"
+        : "bg-input-disabled text-input-muted rounded-full px-2 py-0.5 text-xs"
+    }
+  >
+    {active ? "Ativo" : "Inativo"}
+  </span>
+);
+
+function TableExamples() {
+  const [multiple, setMultiple] = useState<Person[]>([]);
+  const [single, setSingle] = useState<Person | null>(null);
+  const [infinite, setInfinite] = useState(() => makePeople(1, 20));
+  const [loading, setLoading] = useState(false);
+
+  const loadMore = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setInfinite((current) => [
+        ...current,
+        ...makePeople(current.length + 1, 20),
+      ]);
+      setLoading(false);
+    }, 800);
+  };
+
+  return (
+    <section className="space-y-6">
+      <h2>Tabelas</h2>
+
+      <div className="space-y-2">
+        <h3>Básica</h3>
+        <DataTableScroll>
+          <DataTable data={PEOPLE} keyProvider={personKey}>
+            <Column<Person> field="name" header="Nome" />
+            <Column<Person> field="email" header="E-mail" />
+            <BooleanColumn<Person>
+              field="active"
+              header="Status"
+              truthy={statusBadge(true)}
+              falsy={statusBadge(false)}
+            />
+          </DataTable>
+        </DataTableScroll>
+      </div>
+
+      <div className="space-y-2">
+        <h3>Ordenação local (clique nos cabeçalhos)</h3>
+        <DataTableScroll>
+          <SortableTable
+            data={PEOPLE}
+            keyProvider={personKey}
+            orderableFields={["name", "role"]}
+          >
+            <Column<Person> field="name" header="Nome" />
+            <Column<Person> field="role" header="Perfil" />
+            <Column<Person> field="email" header="E-mail" />
+          </SortableTable>
+        </DataTableScroll>
+      </div>
+
+      <div className="space-y-2">
+        <h3>Seleção única</h3>
+        <DataTableScroll>
+          <SingleSelectTable
+            data={PEOPLE}
+            keyProvider={personKey}
+            value={single}
+            onSelectionChange={setSingle}
+          >
+            <Column<Person> field="name" header="Nome" />
+            <Column<Person> field="role" header="Perfil" />
+          </SingleSelectTable>
+        </DataTableScroll>
+        <p className="text-sm">Selecionado: {single?.name ?? "nenhum"}</p>
+      </div>
+
+      <div className="space-y-2">
+        <h3>Seleção múltipla (somente ativos selecionáveis)</h3>
+        <DataTableScroll>
+          <SelectableTable
+            data={PEOPLE}
+            keyProvider={personKey}
+            value={multiple}
+            onSelectionChange={setMultiple}
+            filterSelection={(person) => person.active}
+          >
+            <Column<Person> field="name" header="Nome" />
+            <Column<Person> field="role" header="Perfil" />
+            <BooleanColumn<Person>
+              field="active"
+              header="Status"
+              truthy={statusBadge(true)}
+              falsy={statusBadge(false)}
+            />
+          </SelectableTable>
+        </DataTableScroll>
+        <p className="text-sm">Selecionados: {multiple.length}</p>
+      </div>
+
+      <div className="space-y-2">
+        <h3>Scroll infinito</h3>
+        <DataTableScroll className="h-64">
+          <InfiniteScroll disabled={loading} next={loadMore}>
+            <DataTable data={infinite} keyProvider={personKey}>
+              <Column<Person> field="id" header="#" />
+              <Column<Person> field="name" header="Nome" />
+              <Column<Person> field="email" header="E-mail" />
+            </DataTable>
+          </InfiniteScroll>
+        </DataTableScroll>
+        <p className="text-sm">
+          {infinite.length} linhas {loading && "— carregando..."}
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function ModalExamples() {
   const { showConfirmationModal, showErrorModal } = useNotificationModal();
@@ -281,6 +443,7 @@ export function DesignSystemPage() {
           </div>
         </Form>
 
+        <TableExamples />
         <ModalExamples />
         <ActivityIndicatorExample />
 
