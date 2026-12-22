@@ -3,7 +3,7 @@ import { HomePage } from "@/modules/dashboard/pages/HomePage";
 import { ArtPage } from "@/modules/art/pages/ArtPage";
 import { ArtistPage } from "@/modules/artist/pages/ArtistPage";
 import { ArtGenerationPage } from "@/modules/art-generation/pages/ArtGenerationPage";
-import { DesignSystemPage } from "@/shared/components/layouts/DesignSystemPage";
+import { DesignSystemPage } from "@/modules/system/pages/DesignSystemPage";
 
 export function AppRoutes() {
   return (
