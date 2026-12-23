@@ -1,7 +1,5 @@
+import { LayoutPage } from "@/shared/components/layouts/LayoutPage";
 import { PageSection } from "@/shared/ui/components/Page";
-import { SectionBody } from "@/shared/ui/components/Page/body";
-import { SectionDivider } from "@/shared/ui/components/Page/divider";
-import { SectionHeader } from "@/shared/ui/components/Page/header";
 import { Scrollable } from "@/shared/ui/components/Scrollable";
 import {
   type PropsWithChildren,
@@ -14,16 +12,18 @@ import { twMerge } from "tailwind-merge";
 
 const ResultContainerContext = createContext<HTMLElement | null>(null);
 
-function ListPage({ children }: PropsWithChildren) {
+function LayoutListPage({ children }: PropsWithChildren) {
   const [resultContainer, setResultContainer] = useState<HTMLElement | null>(
     null,
   );
 
   return (
-    <ResultContainerContext.Provider value={resultContainer}>
-      <PageSection>{children}</PageSection>
-      <div className="flex min-h-0 grow flex-col" ref={setResultContainer} />
-    </ResultContainerContext.Provider>
+    <LayoutPage>
+      <ResultContainerContext.Provider value={resultContainer}>
+        <LayoutPage.Section>{children}</LayoutPage.Section>
+        <div className="flex min-h-0 grow flex-col" ref={setResultContainer} />
+      </ResultContainerContext.Provider>
+    </LayoutPage>
   );
 }
 
@@ -32,18 +32,20 @@ interface ClassNameProps {
 }
 
 function Header({ className, children }: PropsWithChildren<ClassNameProps>) {
-  return <SectionHeader className={className}>{children}</SectionHeader>;
+  return (
+    <LayoutPage.Header className={className}>{children}</LayoutPage.Header>
+  );
 }
 
 function Filters({ children }: PropsWithChildren) {
-  return <SectionBody>{children}</SectionBody>;
+  return <LayoutPage.Body>{children}</LayoutPage.Body>;
 }
 
 function Actions({ children }: PropsWithChildren) {
   return (
     <>
-      <SectionDivider />
-      <SectionBody>{children}</SectionBody>
+      <LayoutPage.Divider />
+      <LayoutPage.Body>{children}</LayoutPage.Body>
     </>
   );
 }
@@ -60,9 +62,9 @@ function Results({ className, children }: PropsWithChildren<ClassNameProps>) {
   );
 }
 
-ListPage.Header = Header;
-ListPage.Filters = Filters;
-ListPage.Actions = Actions;
-ListPage.Results = Results;
+LayoutListPage.Header = Header;
+LayoutListPage.Filters = Filters;
+LayoutListPage.Actions = Actions;
+LayoutListPage.Results = Results;
 
-export { ListPage };
+export { LayoutListPage };

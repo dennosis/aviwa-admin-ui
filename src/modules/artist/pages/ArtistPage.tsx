@@ -1,3 +1,12 @@
+import { LayoutListPage } from "@/shared/components/layouts/LayoutListPage";
+
 export function ArtistPage() {
-  return <div>Artist page</div>;
+  return (
+    <LayoutListPage>
+      <LayoutListPage.Header>Artistas</LayoutListPage.Header>
+      <LayoutListPage.Results>
+        <div className="p-4">Nenhum registro encontrado.</div>
+      </LayoutListPage.Results>
+    </LayoutListPage>
+  );
 }

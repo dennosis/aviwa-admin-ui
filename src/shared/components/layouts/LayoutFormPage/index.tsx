@@ -1,7 +1,5 @@
 import { ButtonRow } from "@/shared/ui/components/ButtonRow";
-import { PageSection } from "@/shared/ui/components/Page";
-import { SectionBody } from "@/shared/ui/components/Page/body";
-import { SectionHeader } from "@/shared/ui/components/Page/header";
+import { LayoutPage } from "@/shared/components/layouts/LayoutPage";
 import {
   type PropsWithChildren,
   createContext,
@@ -12,25 +10,27 @@ import { createPortal } from "react-dom";
 
 const ActionsPortalContext = createContext<HTMLElement | null>(null);
 
-function FormPage({ children }: PropsWithChildren) {
+function LayoutFormPage({ children }: PropsWithChildren) {
   const [actionsPortal, setActionsPortal] = useState<HTMLElement | null>(null);
 
   return (
-    <>
+    <LayoutPage>
       <ActionsPortalContext.Provider value={actionsPortal}>
-        <PageSection className="[&>form]:contents">{children}</PageSection>
+        <LayoutPage.Section className="[&>form]:contents">
+          {children}
+        </LayoutPage.Section>
       </ActionsPortalContext.Provider>
       <div className="contents" ref={setActionsPortal} />
-    </>
+    </LayoutPage>
   );
 }
 
 function Header({ children }: PropsWithChildren) {
-  return <SectionHeader>{children}</SectionHeader>;
+  return <LayoutPage.Header>{children}</LayoutPage.Header>;
 }
 
 function Body({ children }: PropsWithChildren) {
-  return <SectionBody className="pb-4">{children}</SectionBody>;
+  return <LayoutPage.Body className="pb-4">{children}</LayoutPage.Body>;
 }
 
 function Actions({ children }: PropsWithChildren) {
@@ -45,8 +45,8 @@ function Actions({ children }: PropsWithChildren) {
   );
 }
 
-FormPage.Header = Header;
-FormPage.Body = Body;
-FormPage.Actions = Actions;
+LayoutFormPage.Header = Header;
+LayoutFormPage.Body = Body;
+LayoutFormPage.Actions = Actions;
 
-export { FormPage };
+export { LayoutFormPage };
