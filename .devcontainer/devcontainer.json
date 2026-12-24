@@ -1,6 +1,6 @@
 {
   "dockerComposeFile": ["../docker-compose.yaml"],
-  "service": "app",
+  "service": "avw-admin-web",
   "userEnvProbe": "loginInteractiveShell",
   "remoteUser": "root",
   "privileged": true,
@@ -14,7 +14,8 @@
         "maattdd.gitless",
         "mhutchie.git-graph",
         "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint"
+        "dbaeumer.vscode-eslint",
+        "anthropic.claude-code"
       ],
       "settings": {
         "todo-tree.ripgrep.ripgrep": "/usr/bin/rg"

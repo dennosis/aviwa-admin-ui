@@ -1,12 +1,12 @@
 services:
-  app:
-    hostname: avw-admin-ui
+  avw-admin-web:
+    hostname: avw-admin-web
     restart: unless-stopped
     build:
       target: devtools
       context: .
       dockerfile: Dockerfile
-    image: avw-admin-ui/node:latest
+    image: avw-admin-web/node:latest
     stdin_open: true
     tty: true
     environment:
@@ -17,9 +17,14 @@ services:
 
     networks:
       - main
+      - services
     volumes:
       - ./:/app
 
 networks:
   main:
     driver: bridge
+
+  services:
+    name: services
+    external: true

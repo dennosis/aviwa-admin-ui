@@ -19,7 +19,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
   setUser: (user) => set({ user, isAuthenticated: !!user }),
   logout: () => {
-    localStorage.removeItem("@aviwa:token");
+    localStorage.removeItem("@avw:token");
     set({ user: null, isAuthenticated: false });
   },
 }));

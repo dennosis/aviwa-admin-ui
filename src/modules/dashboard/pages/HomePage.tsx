@@ -16,7 +16,7 @@ export function HomePage() {
                 Pronta
               </span>
               <h1 className="text-3xl font-bold tracking-tight">
-                Bem-vindo ao Painel de Controle AVIWA
+                Bem-vindo ao Painel de Controle
               </h1>
               <p className="text-sm leading-relaxed text-slate-400">
                 Sua aplicação React + Vite está estruturada com suporte a

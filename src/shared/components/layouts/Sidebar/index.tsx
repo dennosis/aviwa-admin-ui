@@ -42,7 +42,7 @@ export function Sidebar({
                 collapsed ? "lg:hidden" : ""
               }`}
             >
-              AVIWA Admin
+              Avw Admin
             </span>
           </div>
           <button

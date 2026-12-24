@@ -58,7 +58,7 @@ function Shell({ children }: LayoutPageProps) {
               <div className="text-right text-sm">
                 <p className="font-medium">{user?.name || "Desenvolvedor"}</p>
                 <p className="text-input-muted text-xs">
-                  {user?.email || "dev@aviwa.com"}
+                  {user?.email || "dev@avw.com"}
                 </p>
               </div>
               <button
