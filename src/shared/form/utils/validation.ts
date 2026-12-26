@@ -24,3 +24,9 @@ export function getRule<N extends keyof Rules>(
 
   return rule as unknown as RuleValue<Rules[N]>;
 }
+
+/** Regras de texto obrigatório, recusando valores só com espaços. */
+export const requiredText = (message: string) => ({
+  required: message,
+  validate: (value: string) => !!value.trim() || message,
+});

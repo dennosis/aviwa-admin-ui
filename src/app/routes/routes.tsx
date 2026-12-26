@@ -2,6 +2,7 @@ import { type ReactElement } from "react";
 import {
   Brush,
   LayoutDashboard,
+  Library,
   Palette,
   Sparkles,
   Users,
@@ -10,6 +11,7 @@ import {
 import { HomePage } from "@/modules/dashboard/pages/HomePage";
 import { ArtPage } from "@/modules/art/pages/ArtPage";
 import { ArtistPage } from "@/modules/artist/pages/ArtistPage";
+import { CollectionPage } from "@/modules/collection/pages/CollectionPage";
 import { ArtGenerationPage } from "@/modules/art-generation/pages/ArtGenerationPage";
 import { DesignSystemPage } from "@/modules/system/pages/DesignSystemPage";
 
@@ -38,6 +40,11 @@ export const appRoutes: AppRoute[] = [
     path: "/artist",
     element: <ArtistPage />,
     menu: { label: "Artistas", icon: Users },
+  },
+  {
+    path: "/collection",
+    element: <CollectionPage />,
+    menu: { label: "Coleções", icon: Library },
   },
   {
     path: "/artist-generation",

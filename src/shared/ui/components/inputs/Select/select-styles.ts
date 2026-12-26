@@ -44,8 +44,6 @@ export function getTailwindSelectClassNames<
 
     menuList: () => "max-h-60 overflow-y-auto py-1",
 
-    menuPortal: () => "z-[10000]",
-
     option: ({ isFocused, isSelected }) => {
       const isHighlightedSingle = !isFocused && !isMulti && isSelected;
 

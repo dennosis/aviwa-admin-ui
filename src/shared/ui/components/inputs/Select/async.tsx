@@ -20,7 +20,7 @@ export function AsyncOptionList<TItem>({
   children,
 }: AsyncOptionListProps<TItem>) {
   return (
-    <SelectProperties isLoading={isLoading} isSearchable>
+    <SelectProperties isLoading={isLoading}>
       <OptionList
         items={items}
         trackBy={trackBy}

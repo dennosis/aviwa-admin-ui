@@ -162,6 +162,10 @@ export function OptionList<TItem>({
       {...(selectProperties as Record<string, unknown>)}
       unstyled
       classNames={selectClassNames}
+      // O z-index: 1 do react-select prevalece sobre as classes do Tailwind,
+      // o que deixaria o menu atrás dos modais.
+      styles={{ menuPortal: (base) => ({ ...base, zIndex: 10000 }) }}
+      isSearchable={selectProperties.isSearchable ?? false}
       menuPortalTarget={
         selectProperties.menuPortalTarget ??
         (typeof document !== "undefined" ? document.body : undefined)
