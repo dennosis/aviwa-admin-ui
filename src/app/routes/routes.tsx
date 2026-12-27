@@ -1,18 +1,18 @@
 import { type ReactElement } from "react";
 import {
   Brush,
+  Layers,
   LayoutDashboard,
   Library,
   Palette,
-  Sparkles,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { HomePage } from "@/modules/dashboard/pages/HomePage";
 import { ArtPage } from "@/modules/art/pages/ArtPage";
+import { ArtVariationPage } from "@/modules/art-variation/pages/ArtVariationPage";
 import { ArtistPage } from "@/modules/artist/pages/ArtistPage";
 import { CollectionPage } from "@/modules/collection/pages/CollectionPage";
-import { ArtGenerationPage } from "@/modules/art-generation/pages/ArtGenerationPage";
 import { DesignSystemPage } from "@/modules/system/pages/DesignSystemPage";
 
 export interface AppRoute {
@@ -37,6 +37,11 @@ export const appRoutes: AppRoute[] = [
     menu: { label: "Artes", icon: Brush },
   },
   {
+    path: "/art-variation",
+    element: <ArtVariationPage />,
+    menu: { label: "Variações", icon: Layers },
+  },
+  {
     path: "/artist",
     element: <ArtistPage />,
     menu: { label: "Artistas", icon: Users },
@@ -45,11 +50,6 @@ export const appRoutes: AppRoute[] = [
     path: "/collection",
     element: <CollectionPage />,
     menu: { label: "Coleções", icon: Library },
-  },
-  {
-    path: "/artist-generation",
-    element: <ArtGenerationPage />,
-    menu: { label: "Geração de Arte", icon: Sparkles },
   },
   {
     path: "/design-system",
